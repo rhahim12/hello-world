@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="icon" type="image/x-icon" href="http://unsplash.it/10/10">
+    <style>
+        .pokemons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            background-color: blue;
+        }
+
+        .test {
+            background-color: brown;
+
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Liste des 10 premiers pokémons.</h1>
+    <p class="loading">En cours de chargement...</p>
+    <div class="pokemons-grid">
+        <script>
+            fetch("https://pokebuildapi.fr/api/v1/pokemon/limit/10")
+                .then(response_obj => response_obj.json())
+                .then(pokemons_arr => {
+                    const loadingTag_elem = document.querySelector(".loading");
+                    loadingTag_elem.remove();
+                    pokemons_arr.forEach(pokemon_obj => {
+                        console.log(pokemon_obj.name);
+                        // J'ai le nom du pokémon 
+                        // Je vais l'ajouter au body
+
+                        // J'ai besoin d'une balise p
+                        const pTag_elem = document.createElement("p");
+
+                        // J'ajoute le nom du pokémon dans le texte de la balise
+                        pTag_elem.textContent = pokemon_obj.name;
+
+                        // J'ajoute la balise dans le body
+                        document.body.appendChild(pTag_elem);
+
+
+                    });
+                });
+        </script>
+    </div>
+
+
+
+    <h1>Liste des 10 images pokémons.</h1>
+    <p class="loading">En cours de chargement...</p>
+    <div class="pokemons-grid">
+        <!-- Affichez ici les pokémons... -->
+
+
+        <div class="pokemon">
+
+            <h2>Bulbizarre</h2>
+
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png"
+                alt="test-Bulbizarre">
+        </div>
+
+    </div>
+
+    <img src="http://unsplash.it/100/200" alt="Bulbizarre">
+</body>
+
+<script>
+    fetch("https://pokebuildapi.fr/api/v1/pokemon/limit/10")
+        .then(response_obj => response_obj.json())
+        .then(pokemons_arr => {
+            const loadingTag_elem = document.querySelector(".loading");
+            loadingTag_elem.remove();
+            pokemons_arr.forEach(pokemon_obj => {
+                console.log(pokemon_obj.name);
+                // J'ai le nom du pokémon 
+                // Je vais l'ajouter au body
+
+                // J'ai besoin d'une balise p
+                const pTag_elem = document.createElement("H2");
+
+                // J'ajoute le nom du pokémon dans le texte de la balise
+                pTag_elem.textContent = pokemon_obj.name;
+
+                // J'ajoute la balise dans le body
+                document.body.appendChild(pTag_elem);
+
+                // j'ai besoin d'une balise img
+                const linkTag_elem = document.createElement("img");
+
+                // j'ajoute le href dans ma balise
+                linkTag_elem.setAttribute("src", pokemon_obj.image);
+                linkTag_elem.setAttribute("alt", "Photo d'un aigle");
+                //  link_str = linkTag_elem.getAttribute("href");
+
+                // J'ajoute la balise dans le body
+                document.body.appendChild(linkTag_elem);
+
+
+                const div_elem = document.createElement("div");
+
+                div_elem.textContent = classe = "test";
+
+                div_elem.appendChild(pTag_elem);
+                // div_elem.appendChild(linkTag_elem);
+
+
+
+
+                pokemons_image = pokemon_obj.image;
+                console.log(div_elem);
+            });
+        });
+</script>
+
+
+</html>

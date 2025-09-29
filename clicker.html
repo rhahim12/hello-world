@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 class="titre">Hello</h1>
+    <button class="plus_button">+</button>
+    <script>
+        // Je déclare une variable de type number
+        let nbClick_number = 0; 
+        // Je récupère la balise de classe plus_button en JS
+        const balisePlusButton_obj = document.querySelector(".plus_button");
+        // J'affecte une fonction à l'événement click de mon bouton HTML
+        balisePlusButton_obj.onclick = function(){
+            // À chaque clic, cette fonction est appelée
+            const baliseTitre_obj = document.querySelector(".titre");
+            nbClick_number++; // J'incrémente la variable globale
+            baliseTitre_obj.innerText = "Hello " + nbClick_number; // Je mets à jour l'affichage
+        }
+    </script> 
+</body>
+</html>

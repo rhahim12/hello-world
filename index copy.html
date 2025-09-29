@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search pokemon exemple</title>
+</head>
+<body>
+    <h1>Hello, World!</h1>
+    <form class="form_pokemon">
+        <input type="text" placeholder="Nom du pokémon" name="pokemon_name">
+        <button>Chercher un pokémon</button>
+    </form>
+    <div>
+        <img src="#" alt="pokemon_image" class="pokemon_image">
+        <h2 class="pokemon_name">Nom</h2>
+    </div>
+</body>
+<script>
+    /**
+     * L'objectif est de rechercher et afficher un pokémon en fonction de son nom
+     */
+
+    // 1. Je récupère le formulaire HTML
+    const formPokemon_obj = document.querySelector(".form_pokemon");
+    
+    // 2. J'affecte une fonction à l'événement submit du formulaire
+    //   Cette fonction sera appelée à chaque fois que l'utilisateur soumettra le formulaire (via la touche entrée ou le bouton)
+    formPokemon_obj.onsubmit = searchPokemon_func;
+
+    // 3. Je déclare la fonction searchPokemon
+    async function searchPokemon_func(formEvent_obj){
+        // Annule le rechargement de la page
+        formEvent_obj.preventDefault();  
+        
+        // Récupère les données du formulaire via un objet FormData
+        const formData_obj = new FormData(formPokemon_obj); 
+
+        // Grâce à l'objet FormData, je peux récupérer facilement les valeurs des champs du formulaire
+        const pokemonName_str = formData_obj.get("pokemon_name"); // Récupère la valeur du champ "pokemon_name"
+        console.log(pokemonName_str);
+
+        // Envoi de la requête HTTP au serveur pokebuildapi.fr
+        const response_obj = await fetch("https://pokebuildapi.fr/api/v1/pokemon/" + pokemonName_str);
+        // Réponse de la requête HTTP : un objet pokemon au format JSON converti en objet JS
+        const pokemon_obj = await response_obj.json();
+
+        // Mise à jour de l'affichage
+        document.querySelector(".pokemon_name").innerText = pokemon_obj.name;
+        document.querySelector(".pokemon_image").setAttribute("src", pokemon_obj.image);
+    }
+</script>
+<script src="age.js"></script>
+</html>
